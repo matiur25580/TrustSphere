@@ -4,7 +4,7 @@ import { env } from "../config/env.js";
 import { Incident } from "../modules/incidents/incident.models.js";
 import { Membership, User } from "../modules/identity/identity.models.js";
 import { EscalationAuditEvent, EscalationExecution, EscalationNotification, EscalationPolicy, OnCallRotation } from "../modules/escalations/escalation.models.js";
-import { dueTierIndexes, escalationDedupeKey, selectOnCallMember, type EscalationTier, type Rotation } from "../modules/escalations/escalation.execution.js";
+import { dueTierIndexes, escalationDedupeKey, filterActiveTenantRecipients, selectOnCallMember, type EscalationTier, type Rotation } from "../modules/escalations/escalation.execution.js";
 
 const POLL_INTERVAL_MS = 30_000;
 const terminalStatuses = ["resolved", "closed"];
@@ -39,7 +39,7 @@ async function recipientsForTier(incident: IncidentCandidate, tier: EscalationTi
     userId: { $in: candidateIds },
   }).select("userId").lean();
   const activeIds = new Set(activeMemberships.map(item => String(item.userId)));
-  return [...new Set(candidateIds)].filter(userId => activeIds.has(userId));
+  return filterActiveTenantRecipients(candidateIds, [...activeIds]);
 }
 
 async function appendAudit(input: { organizationId: string; incidentId: string; executionId: string; policyId: string; tierIndex: number; action: string; details?: Record<string, unknown> }) {
