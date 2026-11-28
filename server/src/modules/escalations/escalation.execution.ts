@@ -20,3 +20,9 @@ export function selectOnCallMember(rotation: Rotation, now: Date): string | null
 export function escalationDedupeKey(organizationId: string, incidentId: string, policyId: string, tierIndex: number): string {
   return [organizationId, incidentId, policyId, tierIndex].join(":");
 }
+
+
+export function filterActiveTenantRecipients(candidateIds: string[], activeMemberIds: string[]): string[] {
+  const active = new Set(activeMemberIds);
+  return [...new Set(candidateIds)].filter(userId => active.has(userId));
+}
