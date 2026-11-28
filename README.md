@@ -235,3 +235,106 @@ Do not use production or confidential data in this portfolio project. Do not upl
 ## License
 
 To be decided before public reuse or distribution.
+
+
+## Illustrative Dashboard Gallery
+
+The following twelve purpose-built interface illustrations communicate the intended TrustSphere product experience. They use fictional demonstration data and are not screenshots of a live production deployment or evidence of completed functionality. Each illustration is presented in a single-column sequence for comfortable reading.
+
+### 1. Executive Risk Overview
+
+A leadership snapshot of portfolio exposure, priority risks, review queues and the actions that deserve attention first.
+
+<p align="center">
+  <img src="docs/readme-dashboard/01-executive-overview.svg" alt="TrustSphere illustrative Executive Risk Overview dashboard" width="100%" />
+</p>
+
+### 2. Vendor Intelligence
+
+A consolidated third-party directory designed to make vendor ownership, lifecycle signals and risk posture easier to understand.
+
+<p align="center">
+  <img src="docs/readme-dashboard/02-vendor-intelligence.svg" alt="TrustSphere illustrative Vendor Intelligence dashboard" width="100%" />
+</p>
+
+### 3. Assessment Workbench
+
+A structured view of questionnaire progress, assessment completion, risk scoring and independent reviewer decisions.
+
+<p align="center">
+  <img src="docs/readme-dashboard/03-assessment-workbench.svg" alt="TrustSphere illustrative Assessment Workbench dashboard" width="100%" />
+</p>
+
+### 4. Risk Analytics
+
+An explainable risk-intelligence view that brings category-level exposure and portfolio trends into one analytical workspace.
+
+<p align="center">
+  <img src="docs/readme-dashboard/04-risk-analytics.svg" alt="TrustSphere illustrative Risk Analytics dashboard" width="100%" />
+</p>
+
+### 5. Findings & Remediation
+
+A remediation command center for assigning accountable owners, monitoring deadlines and validating completed corrective actions.
+
+<p align="center">
+  <img src="docs/readme-dashboard/05-findings-remediation.svg" alt="TrustSphere illustrative Findings & Remediation dashboard" width="100%" />
+</p>
+
+### 6. Compliance Control Center
+
+A framework-oriented view of control implementation, ownership, evidence readiness and areas that need management attention.
+
+<p align="center">
+  <img src="docs/readme-dashboard/06-compliance-controls.svg" alt="TrustSphere illustrative Compliance Control Center dashboard" width="100%" />
+</p>
+
+### 7. Evidence Register
+
+A governed evidence workspace showing submission, approval and expiry signals while keeping sensitive files behind authorization.
+
+<p align="center">
+  <img src="docs/readme-dashboard/07-evidence-register.svg" alt="TrustSphere illustrative Evidence Register dashboard" width="100%" />
+</p>
+
+### 8. Incident Response
+
+An operational incident view for triage, investigation, containment, recovery and coordinated response activity.
+
+<p align="center">
+  <img src="docs/readme-dashboard/08-incident-response.svg" alt="TrustSphere illustrative Incident Response dashboard" width="100%" />
+</p>
+
+### 9. Audit Activity Timeline
+
+A searchable activity perspective that helps teams follow important assessment, finding, incident and control events.
+
+<p align="center">
+  <img src="docs/readme-dashboard/09-audit-timeline.svg" alt="TrustSphere illustrative Audit Activity Timeline dashboard" width="100%" />
+</p>
+
+### 10. Executive Reporting
+
+A management reporting view that brings portfolio indicators, exposure trends and attention queues together for decision support.
+
+<p align="center">
+  <img src="docs/readme-dashboard/10-executive-reporting.svg" alt="TrustSphere illustrative Executive Reporting dashboard" width="100%" />
+</p>
+
+### 11. Scheduled Report Delivery
+
+A delivery-operations view for recurring report definitions, schedule health and recent delivery outcomes.
+
+<p align="center">
+  <img src="docs/readme-dashboard/11-saved-report-delivery.svg" alt="TrustSphere illustrative Scheduled Report Delivery dashboard" width="100%" />
+</p>
+
+### 12. Organization Governance
+
+An access-governance perspective that highlights membership composition, administrative roles and responsible ownership.
+
+<p align="center">
+  <img src="docs/readme-dashboard/12-organization-governance.svg" alt="TrustSphere illustrative Organization Governance dashboard" width="100%" />
+</p>
+
+> **Illustration notice:** All names, counts, charts and statuses shown in this gallery are synthetic UI demonstration content. They do not represent real organizations, vendors, incidents, assessments or compliance outcomes.
