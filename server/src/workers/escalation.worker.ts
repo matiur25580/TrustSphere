@@ -4,7 +4,7 @@ import { env } from "../config/env.js";
 import { Incident } from "../modules/incidents/incident.models.js";
 import { Membership, User } from "../modules/identity/identity.models.js";
 import { EscalationAuditEvent, EscalationExecution, EscalationNotification, EscalationPolicy, OnCallRotation } from "../modules/escalations/escalation.models.js";
-import { dueTierIndexes, escalationDedupeKey, selectOnCallMember, type EscalationTier, type Rotation } from "../modules/escalations/escalation.execution.js";
+import { dueTierIndexes, escalationDedupeKey, filterActiveTenantRecipients, selectOnCallMember, type EscalationTier, type Rotation } from "../modules/escalations/escalation.execution.js";
 
 const POLL_INTERVAL_MS = 30_000;
 const terminalStatuses = ["resolved", "closed"];
@@ -15,16 +15,31 @@ type PolicyCandidate = { _id: unknown; organizationId: unknown; name: string; ti
 
 async function recipientsForTier(incident: IncidentCandidate, tier: EscalationTier, now: Date): Promise<string[]> {
   const organizationId = String(incident.organizationId);
-  if (tier.target === "incident_assignee") return incident.assignedTo ? [String(incident.assignedTo)] : [];
-  if (tier.target === "organization_admins") {
+  let candidateIds: string[] = [];
+  if (tier.target === "incident_assignee") {
+    candidateIds = incident.assignedTo ? [String(incident.assignedTo)] : [];
+  } else if (tier.target === "organization_admins") {
     const memberships = await Membership.find({ organizationId, status: "active", role: { $in: ["owner", "admin"] } }).select("userId").lean();
-    return [...new Set(memberships.map(item => String(item.userId)))];
+    candidateIds = memberships.map(item => String(item.userId));
+  } else {
+    if (!tier.rotationId) return [];
+    const rotation = await OnCallRotation.findOne({ _id: tier.rotationId, organizationId, active: true }).lean() as unknown as (Rotation & { _id: unknown }) | null;
+    if (!rotation) return [];
+    const selected = selectOnCallMember({ ...rotation, startsAt: new Date(rotation.startsAt), members: rotation.members.map((member: any) => ({ userId: String(member.userId), position: member.position })) }, now);
+    candidateIds = selected ? [selected] : [];
   }
-  if (!tier.rotationId) return [];
-  const rotation = await OnCallRotation.findOne({ _id: tier.rotationId, organizationId, active: true }).lean() as unknown as (Rotation & { _id: unknown }) | null;
-  if (!rotation) return [];
-  const selected = selectOnCallMember({ ...rotation, startsAt: new Date(rotation.startsAt), members: rotation.members.map((member: any) => ({ userId: String(member.userId), position: member.position })) }, now);
-  return selected ? [selected] : [];
+
+  // Membership can be revoked after a policy or rotation is configured. Re-check
+  // tenant membership at delivery time so stale assignees/on-call members never
+  // receive notifications for an organization they no longer belong to.
+  if (candidateIds.length === 0) return [];
+  const activeMemberships = await Membership.find({
+    organizationId,
+    status: "active",
+    userId: { $in: candidateIds },
+  }).select("userId").lean();
+  const activeIds = new Set(activeMemberships.map(item => String(item.userId)));
+  return filterActiveTenantRecipients(candidateIds, [...activeIds]);
 }
 
 async function appendAudit(input: { organizationId: string; incidentId: string; executionId: string; policyId: string; tierIndex: number; action: string; details?: Record<string, unknown> }) {
